@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Gift</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#fff1eb,#ace0f9);
+font-family:sans-serif;
+overflow:hidden;
+}
+
+/* GIFT BOX */
+.gift{
+width:150px;
+height:150px;
+background:#ff6b81;
+position:relative;
+cursor:pointer;
+border-radius:10px;
+transition:1s;
+}
+
+.gift:before{
+content:"";
+position:absolute;
+width:100%;
+height:30px;
+background:#ff4757;
+top:-30px;
+left:0;
+border-radius:10px 10px 0 0;
+transition:1s;
+}
+
+.ribbon{
+position:absolute;
+width:30px;
+height:100%;
+background:white;
+left:50%;
+transform:translateX(-50%);
+}
+
+/* OPEN */
+.open .gift{
+transform:scale(0);
+opacity:0;
+}
+
+.open .gift:before{
+transform:translateY(-80px) rotate(20deg);
+}
+
+/* MAIN PAGE */
+.main{
+display:none;
+text-align:center;
+background:rgba(255,255,255,0.7);
+padding:25px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(0.8);}
+to{opacity:1;transform:scale(1);}
+}
+
+/* FOTO */
+.slider{
+width:260px;
+height:260px;
+margin:auto;
+position:relative;
+overflow:hidden;
+border-radius:20px;
+}
+
+.slider img{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:0;
+transition:1.5s;
+}
+
+.slider img.active{
+opacity:1;
+}
+
+/* PARTICLE */
+.fall{
+position:absolute;
+font-size:20px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100px);}
+100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">
+<div class="gift" onclick="openGift()">
+<div class="ribbon"></div>
+</div>
+<p>klik kadonya 🎁</p>
+</div>
+
+<div class="main" id="main">
+
+<div class="slider">
+<img src="a1.jpeg" class="active">
+<img src="a4.jpeg">
+<img src="a5.jpeg">
+</div>
+
+<h2>Happy Birthday cantikku🎂</h2>
+<h4>05 Maret 2011</h4>
+
+<p id="text"></p>
+
+</div>
+
+<script>
+
+/* OPEN ANIMATION */
+function openGift(){
+document.body.classList.add("open");
+
+setTimeout(()=>{
+document.getElementById("start").style.display="none";
+document.getElementById("main").style.display="block";
+typing();
+falling();
+},900);
+}
+
+/* FOTO SLIDE */
+let i=0;
+const img=document.querySelectorAll(".slider img");
+
+setInterval(()=>{
+img[i].classList.remove("active");
+i=(i+1)%img.length;
+img[i].classList.add("active");
+},3000);
+
+/* TEXT */
+const msg=[
+"hari ini spesial kamuu atau sama aja hari ulang tahun kamu 🎂",
+"karena kamu lahir di dunia sayangggg",
+"makasih udah hadir sayangkuuu",
+"semoga selalu bahagia selalu ya sayanggkuuuu ",
+"tetap tersenyum ya karena senyum kamu manis kayak gula :v ",
+"i love moreee i love you alll sayanggggku cantikkkuuuu ❤️"
+];
+
+let a=0,b=0;
+
+function typing(){
+if(a<msg.length){
+if(b<msg[a].length){
+document.getElementById("text").innerHTML+=msg[a][b];
+b++;
+setTimeout(typing,40);
+}else{
+document.getElementById("text").innerHTML+="<br>";
+a++;b=0;
+setTimeout(typing,700);
+}
+}
+}
+
+/* EFFECT */
+function falling(){
+setInterval(()=>{
+let f=document.createElement("div");
+f.className="fall";
+
+let icon=["🌸","❤️","✨","💖"];
+f.innerHTML=icon[Math.floor(Math.random()*icon.length)];
+
+f.style.left=Math.random()*100+"vw";
+document.body.appendChild(f);
+},300);
+}
+
+</script>
+
+</body>
+</html>
