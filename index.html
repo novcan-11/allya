@@ -2,106 +2,138 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Birthday Gift</title>
+<title>For You ❤️</title>
 
 <style>
 body{
 margin:0;
+font-family:sans-serif;
 height:100vh;
 display:flex;
 justify-content:center;
 align-items:center;
-background:linear-gradient(135deg,#fff1eb,#ace0f9);
-font-family:sans-serif;
 overflow:hidden;
+background:linear-gradient(135deg,#a1c4fd,#c2e9fb,#d4fc79);
+background-size:400% 400%;
+animation:bg 12s infinite;
+color:#333;
 }
 
-/* GIFT BOX */
-.gift{
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* START */
+.start{
+position:absolute;
+text-align:center;
+}
+
+/* KADO */
+.giftBox{
 width:150px;
 height:150px;
 background:#ff6b81;
+margin:auto;
 position:relative;
+border-radius:12px;
 cursor:pointer;
-border-radius:10px;
-transition:1s;
+transition:.6s;
 }
 
-.gift:before{
-content:"";
+.lid{
 position:absolute;
 width:100%;
-height:30px;
+height:40px;
 background:#ff4757;
-top:-30px;
-left:0;
-border-radius:10px 10px 0 0;
-transition:1s;
+top:-40px;
+border-radius:12px 12px 0 0;
+transition:.7s;
 }
 
 .ribbon{
 position:absolute;
-width:30px;
+width:28px;
 height:100%;
 background:white;
 left:50%;
 transform:translateX(-50%);
 }
 
-/* OPEN */
-.open .gift{
-transform:scale(0);
+.open .lid{
+transform:translateY(-100px) rotate(25deg);
+}
+
+.open .giftBox{
+transform:scale(.6);
 opacity:0;
 }
 
-.open .gift:before{
-transform:translateY(-80px) rotate(20deg);
+/* BOOM */
+.boom{
+position:absolute;
+width:20px;
+height:20px;
+background:radial-gradient(circle,#fff,#ff6b81);
+border-radius:50%;
+animation:boom .7s forwards;
 }
 
-/* MAIN PAGE */
-.main{
+@keyframes boom{
+0%{transform:scale(0);opacity:1;}
+100%{transform:scale(15);opacity:0;}
+}
+
+/* CONTAINER */
+.container{
 display:none;
 text-align:center;
-background:rgba(255,255,255,0.7);
+background:rgba(255,255,255,0.6);
 padding:25px;
 border-radius:20px;
-backdrop-filter:blur(10px);
-animation:fade 2s;
+backdrop-filter:blur(12px);
 }
 
-@keyframes fade{
-from{opacity:0;transform:scale(0.8);}
-to{opacity:1;transform:scale(1);}
-}
-
-/* FOTO */
-.slider{
+/* GALLERY */
+.gallery{
+position:relative;
 width:260px;
 height:260px;
 margin:auto;
-position:relative;
-overflow:hidden;
-border-radius:20px;
+transform-style:preserve-3d;
+animation:rotate 14s infinite linear;
 }
 
-.slider img{
+.gallery img{
 position:absolute;
 width:100%;
 height:100%;
 object-fit:cover;
-opacity:0;
-transition:1.5s;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
 }
 
-.slider img.active{
-opacity:1;
+.gallery img:nth-child(1){transform:rotateY(0deg) translateZ(150px);}
+.gallery img:nth-child(2){transform:rotateY(120deg) translateZ(150px);}
+.gallery img:nth-child(3){transform:rotateY(240deg) translateZ(150px);}
+
+@keyframes rotate{
+from{transform:rotateY(0);}
+to{transform:rotateY(360deg);}
 }
 
-/* PARTICLE */
-.fall{
+#text{
+margin-top:20px;
+min-height:80px;
+}
+
+/* STAR */
+.star{
 position:absolute;
 font-size:20px;
-animation:fall 5s linear infinite;
+animation:fall linear infinite;
 }
 
 @keyframes fall{
@@ -113,22 +145,25 @@ animation:fall 5s linear infinite;
 
 <body>
 
-<div id="start">
-<div class="gift" onclick="openGift()">
+<div class="start">
+<h2>ada hadiah kecil buat kamu sayang maaf cuma bisa kasih ini ke kamu:) 🌼</h2>
+
+<div class="giftBox" onclick="openGift()">
+<div class="lid"></div>
 <div class="ribbon"></div>
 </div>
-<p>klik kadonya 🎁</p>
+
 </div>
 
-<div class="main" id="main">
+<div class="container">
 
-<div class="slider">
-<img src="a1.jpeg" class="active">
-<img src="a4.jpeg">
+<div class="gallery">
+<img src="a1.jpeg">
 <img src="a5.jpeg">
+<img src="a4.jpeg">
 </div>
 
-<h2>Happy Birthday cantikku🎂</h2>
+<h2>Happy Birthday Cantikku🎂</h2>
 <h4>05 Maret 2011</h4>
 
 <p id="text"></p>
@@ -137,66 +172,71 @@ animation:fall 5s linear infinite;
 
 <script>
 
-/* OPEN ANIMATION */
 function openGift(){
+
 document.body.classList.add("open");
 
-setTimeout(()=>{
-document.getElementById("start").style.display="none";
-document.getElementById("main").style.display="block";
-typing();
-falling();
-},900);
+/* BOOM EFFECT */
+for(let i=0;i<15;i++){
+let b=document.createElement("div");
+b.className="boom";
+
+b.style.left=(window.innerWidth/2)+"px";
+b.style.top=(window.innerHeight/2)+"px";
+
+document.body.appendChild(b);
+
+setTimeout(()=>b.remove(),700);
 }
 
-/* FOTO SLIDE */
-let i=0;
-const img=document.querySelectorAll(".slider img");
-
-setInterval(()=>{
-img[i].classList.remove("active");
-i=(i+1)%img.length;
-img[i].classList.add("active");
-},3000);
+setTimeout(()=>{
+document.querySelector(".start").style.display="none";
+document.querySelector(".container").style.display="block";
+typeText();
+stars();
+},700);
+}
 
 /* TEXT */
 const msg=[
-"hari ini spesial kamuu atau sama aja hari ulang tahun kamu 🎂",
-"karena kamu lahir di dunia sayangggg",
-"makasih udah hadir sayangkuuu",
-"semoga selalu bahagia selalu ya sayanggkuuuu ",
-"tetap tersenyum ya karena senyum kamu manis kayak gula :v ",
-"i love moreee i love you alll sayanggggku cantikkkuuuu ❤️"
+"hari ini hari kamu atau ulang tahun kamu ya sayangg 🌷",
+"orang lucu lahir hari ini horeeee 🎉",
+"makasih udah hadir di hidup aku sayanaggg",
+"semoga selalu bahagia ya sayanggg cantikkku",
+"tetap senyum terus ya karena senyum kamu manis dari gula :V",  
+"i love you moreee and love youuu all babyyy ❤️"
 ];
 
-let a=0,b=0;
+let i=0,j=0;
 
-function typing(){
-if(a<msg.length){
-if(b<msg[a].length){
-document.getElementById("text").innerHTML+=msg[a][b];
-b++;
-setTimeout(typing,40);
+function typeText(){
+if(i<msg.length){
+if(j<msg[i].length){
+text.innerHTML+=msg[i][j];
+j++;
+setTimeout(typeText,40);
 }else{
-document.getElementById("text").innerHTML+="<br>";
-a++;b=0;
-setTimeout(typing,700);
+text.innerHTML+="<br>";
+i++;j=0;
+setTimeout(typeText,600);
 }
 }
 }
 
-/* EFFECT */
-function falling(){
+/* STAR */
+function stars(){
 setInterval(()=>{
-let f=document.createElement("div");
-f.className="fall";
+let s=document.createElement("div");
+s.className="star";
 
-let icon=["🌸","❤️","✨","💖"];
-f.innerHTML=icon[Math.floor(Math.random()*icon.length)];
+let item=["🌼","🌸","❤️","💖"];
+s.innerHTML=item[Math.floor(Math.random()*item.length)];
 
-f.style.left=Math.random()*100+"vw";
-document.body.appendChild(f);
-},300);
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.body.appendChild(s);
+},400);
 }
 
 </script>
